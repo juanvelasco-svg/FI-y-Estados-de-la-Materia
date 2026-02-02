@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental: Fuerzas Intermoleculares y Estados de la Materia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --liquid-color: #3498db;
+            --solid-color: #e74c3c;
+            --intermolecular-color: #9b59b6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .mind-map-container {
+            flex: 2;
+            min-width: 300px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+        
+        .content-panel {
+            flex: 3;
+            min-width: 300px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            overflow-y: auto;
+            max-height: 700px;
+        }
+        
+        .node {
+            cursor: pointer;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+        
+        .node:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .node-level-0 {
+            background-color: var(--intermolecular-color);
+            color: white;
+            font-size: 1.4rem;
+        }
+        
+        .node-level-1 {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            border-left: 5px solid var(--intermolecular-color);
+            margin-left: 10px;
+        }
+        
+        .node-level-2 {
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            border-left: 5px solid var(--secondary-color);
+            margin-left: 20px;
+        }
+        
+        .node-level-3 {
+            background-color: white;
+            color: var(--dark-color);
+            border-left: 5px solid var(--accent-color);
+            margin-left: 30px;
+            font-weight: normal;
+        }
+        
+        .node-level-4 {
+            background-color: white;
+            color: #666;
+            border-left: 3px solid #ddd;
+            margin-left: 40px;
+            font-weight: normal;
+            font-size: 0.9rem;
+        }
+        
+        .node i {
+            margin-right: 10px;
+        }
+        
+        .node.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .content-title {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .content-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .content-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+        }
+        
+        .content-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .content-section h3 i {
+            margin-right: 8px;
+        }
+        
+        .example-box {
+            background-color: white;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .formula {
+            background-color: #f1f8ff;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1rem;
+            border: 1px dashed #b3d7ff;
+        }
+        
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .property-table th, .property-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .property-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .property-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .comparison-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .comparison-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .comparison-card h4 i {
+            margin-right: 8px;
+            color: var(--secondary-color);
+        }
+        
+        .interactive-quiz {
+            background-color: #e8f4fc;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 25px;
+        }
+        
+        .quiz-question {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-option {
+            padding: 10px 15px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f0f8ff;
+        }
+        
+        .quiz-option.selected {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        
+        .quiz-feedback {
+            padding: 10px;
+            border-radius: var(--border-radius);
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .feedback-correct {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        
+        .feedback-incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .mind-map-container, .content-panel {
+                width: 100%;
+            }
+        }
+        
+        .node-children {
+            display: none;
+            padding-left: 20px;
+        }
+        
+        .node-children.expanded {
+            display: block;
+        }
+        
+        .node-toggle {
+            cursor: pointer;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .node-content {
+            flex-grow: 1;
+        }
+        
+        .node-with-children > .node-content {
+            font-weight: 700;
+        }
+        
+        .calculation-example {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-atom"></i> Fuerzas Intermoleculares y Estados de la Materia</h1>
+        <p class="subtitle">Mapa mental interactivo para estudiantes de química universitaria</p>
+    </header>
+    
+    <div class="container">
+        <div class="mind-map-container">
+            <h2><i class="fas fa-project-diagram"></i> Mapa Mental Interactivo</h2>
+            <p>Haz clic en los nodos para expandir/contraer y ver información detallada</p>
+            
+            <div id="mind-map">
+                <!-- El mapa mental se generará aquí con JavaScript -->
+            </div>
+            
+            <div class="controls">
+                <button class="btn" id="expand-all"><i class="fas fa-expand-alt"></i> Expandir Todo</button>
+                <button class="btn" id="collapse-all"><i class="fas fa-compress-alt"></i> Contraer Todo</button>
+            </div>
+        </div>
+        
+        <div class="content-panel">
+            <div id="content-display">
+                <h2 class="content-title"><i class="fas fa-info-circle"></i> Información Detallada</h2>
+                <p>Selecciona un tema en el mapa mental para ver información detallada aquí.</p>
+                <p>Este recurso interactivo está diseñado para ayudar a estudiantes universitarios (17-20 años) a comprender la relación entre las fuerzas intermoleculares y las propiedades de los estados líquido y sólido.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="interactive-quiz">
+        <h3><i class="fas fa-question-circle"></i> Quiz Interactivo: Fuerzas Intermoleculares</h3>
+        <div class="quiz-question" id="quiz-question">¿Cuál de las siguientes sustancias presenta puentes de hidrógeno?</div>
+        <div class="quiz-options" id="quiz-options">
+            <!-- Las opciones se generarán con JavaScript -->
+        </div>
+        <button class="btn" id="check-answer"><i class="fas fa-check"></i> Verificar Respuesta</button>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+    
+    <footer>
+        <p>© 2025 - Recurso Educativo para Química Universitaria</p>
+        <p>Desarrollado para GitHub Pages | Basado en los temas: "Estado Líquido" y "Estado Sólido"</p>
+    </footer>
+
+    <script>
+        // Datos para el mapa mental
+        const mindMapData = {
+            id: "root",
+            name: "Fuerzas Intermoleculares y Estados de la Materia",
+            icon: "fas fa-atom",
+            color: "node-level-0",
+            children: [
+                {
+                    id: "intermolecular-forces",
+                    name: "Fuerzas Intermoleculares",
+                    icon: "fas fa-handshake",
+                    color: "node-level-1",
+                    content: `
+                        <h2 class="content-title"><i class="fas fa-handshake"></i> Fuerzas Intermoleculares</h2>
+                        <p>Son las fuerzas de atracción entre moléculas que determinan muchas propiedades físicas de las sustancias.</p>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-list"></i> Tipos de Fuerzas Intermoleculares</h3>
+                            
+                            <div class="comparison-table">
+                                <div class="comparison-card">
+                                    <h4><i class="fas fa-wind"></i> Fuerzas de London (Dispersión)</h4>
+                                    <p>Presentes en <span class="highlight">todas las moléculas</span>, pero son las únicas en moléculas apolares.</p>
+                                    <p><strong>Ejemplo:</strong> n-pentano (C₅H₁₂), hexano (C₆H₁₄)</p>
+                                    <p><strong>Intensidad:</strong> Débil, aumenta con el tamaño molecular</p>
+                                </div>
+                                
+                                <div class="comparison-card">
+                                    <h4><i class="fas fa-magnet"></i> Dipolo-Dipolo</h4>
+                                    <p>Presentes en <span class="highlight">moléculas polares</span> sin puente de hidrógeno.</p>
+                                    <p><strong>Ejemplo:</strong> HCl, CH₃Cl, SO₂</p>
+                                    <p><strong>Intensidad:</strong> Moderada</p>
+                                </div>
+                                
+                                <div class="comparison-card">
+                                    <h4><i class="fas fa-tint"></i> Puente de Hidrógeno</h4>
+                                    <p>Presentes en moléculas con H unido a F, O o N (<span class="highlight">FON</span>).</p>
+                                    <p><strong>Ejemplo:</strong> H₂O, NH₃, HF, alcoholes</p>
+                                    <p><strong>Intensidad:</strong> Fuerte (pero más débil que un enlace covalente)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-balance-scale"></i> Identificación de Moléculas Polares/Apolares</h3>
+                            <p>Para identificar si una molécula es polar o apolar:</p>
+                            <ol>
+                                <li>Verificar la geometría molecular</li>
+                                <li>Comprobar si los átomos/grupos unidos al átomo central son iguales</li>
+                                <li>Si son iguales y simétricos → Molécula apolar (ej: CCl₄, CH₄)</li>
+                                <li>Si son diferentes → Molécula polar (ej: H₂O, NH₃)</li>
+                            </ol>
+                            
+                            <div class="example-box">
+                                <p><strong>Ejemplo práctico:</strong> El pentano (C₅H₁₂) es apolar porque contiene solo átomos de C e H con simetría. El HCl es polar porque contiene dos átomos diferentes (Cl y H) con diferencia de electronegatividad.</p>
+                            </div>
+                        </div>
+                    `,
+                    children: [
+                        {
+                            id: "london-forces",
+                            name: "Fuerzas de London",
+                            icon: "fas fa-wind",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-wind"></i> Fuerzas de London (Dispersión)</h2>
+                                <p>Son fuerzas temporales que resultan de dipolos instantáneos creados por el movimiento de electrones.</p>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Características</h3>
+                                    <ul>
+                                        <li>Presentes en <strong>todas</strong> las moléculas, polares y apolares</li>
+                                        <li>Únicas fuerzas en moléculas apolares</li>
+                                        <li>Aumentan con el tamaño/peso molecular</li>
+                                        <li>Responsables de que los gases nobles se licuen a bajas temperaturas</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="example-box">
+                                    <p><strong>Ejemplo:</strong> Comparación de puntos de ebullición en la serie de alcanos:</p>
+                                    <ul>
+                                        <li>Metano (CH₄): -161.5°C (1 átomo de C)</li>
+                                        <li>Butano (C₄H₁₀): -0.5°C (4 átomos de C)</li>
+                                        <li>Octano (C₈H₁₈): 125.7°C (8 átomos de C)</li>
+                                    </ul>
+                                    <p>El aumento del punto de ebullición con el tamaño molecular se debe al aumento de las fuerzas de London.</p>
+                                </div>
+                            `
+                        },
+                        {
+                            id: "dipole-dipole",
+                            name: "Dipolo-Dipolo",
+                            icon: "fas fa-magnet",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-magnet"></i> Fuerzas Dipolo-Dipolo</h2>
+                                <p>Atracción entre los extremos positivo y negativo de moléculas polares adyacentes.</p>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Características</h3>
+                                    <ul>
+                                        <li>Presentes solo en <strong>moléculas polares</strong></li>
+                                        <li>Más fuertes que las fuerzas de London para moléculas de tamaño similar</li>
+                                        <li>No se presentan en moléculas con puente de hidrógeno (estas tienen interacciones más fuertes)</li>
+                                        <li>La fuerza depende de la magnitud del momento dipolar</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="example-box">
+                                    <p><strong>Ejemplo comparativo:</strong></p>
+                                    <ul>
+                                        <li>Acetona (CH₃COCH₃): polar, punto de ebullición = 56°C</li>
+                                        <li>Butano (C₄H₁₀): apolar, punto de ebullición = -0.5°C</li>
+                                    </ul>
+                                    <p>A pesar de tener pesos moleculares similares (~58 g/mol), la acetona tiene un punto de ebullición mucho más alto debido a las fuerzas dipolo-dipolo.</p>
+                                </div>
+                            `
+                        },
+                        {
+                            id: "hydrogen-bond",
+                            name: "Puente de Hidrógeno",
+                            icon: "fas fa-tint",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-tint"></i> Puente de Hidrógeno</h2>
+                                <p>Interacción especial dipolo-dipolo donde un átomo de H está unido a un átomo muy electronegativo (F, O o N) y es atraído por un par de electrones solitarios de otro átomo electronegativo.</p>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Características</h3>
+                                    <ul>
+                                        <li>Requiere H unido a F, O o N (regla <span class="highlight">FON</span>)</li>
+                                        <li>Es la fuerza intermolecular más fuerte</li>
+                                        <li>Responsable de propiedades anómalas del agua (alto punto de ebullición, densidad del hielo)</li>
+                                        <li>Presente en ADN (apareamiento de bases), proteínas (estructura secundaria)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="example-box">
+                                    <p><strong>Ejemplo del agua:</strong> El agua (H₂O) tiene un punto de ebullición de 100°C, mucho más alto que sustancias de peso molecular similar como el sulfuro de hidrógeno (H₂S, -60°C) debido a los puentes de hidrógeno.</p>
+                                    <p>El agua forma hasta 4 puentes de hidrógeno por molécula (2 como donador y 2 como aceptador).</p>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: "liquid-state",
+                    name: "Estado Líquido",
+                    icon: "fas fa-tint",
+                    color: "node-level-1",
+                    content: `
+                        <h2 class="content-title"><i class="fas fa-tint"></i> Estado Líquido</h2>
+                        <p>Estado de la materia con volumen definido pero forma variable (adopta la forma del recipiente).</p>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-info-circle"></i> Características Generales</h3>
+                            <ul>
+                                <li>Volumen definido, forma variable</li>
+                                <li>Las moléculas tienen movimiento de traslación que se opone a las fuerzas de atracción</li>
+                                <li>Menos espacio vacío que en gases, más difíciles de comprimir</li>
+                                <li>Generalmente más densos que los gases en condiciones normales</li>
+                                <li>Propiedades físicas en relación directa con la intensidad de las fuerzas intermoleculares</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-project-diagram"></i> Diagrama de Fases</h3>
+                            <p>Representación gráfica de los estados de una sustancia en función de temperatura y presión.</p>
+                            <ul>
+                                <li><strong>Punto triple:</strong> Condiciones donde coexisten sólido, líquido y gas</li>
+                                <li><strong>Punto crítico:</strong> Temperatura y presión por encima de las cuales las fases líquida y gaseosa son indistinguibles</li>
+                            </ul>
+                        </div>
+                    `,
+                    children: [
+                        {
+                            id: "surface-tension",
+                            name: "Tensión Superficial",
+                            icon: "fas fa-water",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-water"></i> Tensión Superficial (γ)</h2>
+                                <p>Propiedad de los líquidos que hace que su superficie se comporte como una membrana elástica.</p>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Conceptos Clave</h3>
+                                    <ul>
+                                        <li><strong>Cohesión:</strong> Fuerza entre moléculas similares (ej: entre moléculas de agua)</li>
+                                        <li><strong>Adhesión:</strong> Fuerza entre moléculas diferentes (ej: agua y vidrio)</li>
+                                        <li>Líquidos con fuerzas intermoleculares fuertes → Mayor tensión superficial</li>
+                                        <li>La tensión superficial disminuye con la temperatura</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="example-box">
+                                    <p><strong>Ejemplos:</strong></p>
+                                    <ul>
+                                        <li>Agua en vidrio limpio: adhesión > cohesión → menisco cóncavo</li>
+                                        <li>Mercurio en vidrio: cohesión > adhesión → menisco convexo</li>
+                                        <li>Insectos que caminan sobre el agua (zapatero)</li>
+                                        <li>Gotas que mantienen forma esférica en pequeñas cantidades</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="calculation-example">
+                                    <h4><i class="fas fa-calculator"></i> Cálculo de Tensión Superficial</h4>
+                                    <p>Por el método de elevación capilar:</p>
+                                    <div class="formula">γ = (1/2) × r × h × d × g</div>
+                                    <p>Donde:</p>
+                                    <ul>
+                                        <li>r = radio del capilar</li>
+                                        <li>h = altura del líquido en el capilar</li>
+                                        <li>d = densidad del líquido</li>
+                                        <li>g = aceleración de la gravedad (9.81 m/s²)</li>
+                                    </ul>
+                                </div>
+                            `,
+                            children: [
+                                {
+                                    id: "capillarity",
+                                    name: "Capilaridad",
+                                    icon: "fas fa-arrow-up",
+                                    color: "node-level-3",
+                                    content: `
+                                        <h2 class="content-title"><i class="fas fa-arrow-up"></i> Capilaridad</h2>
+                                        <p>Fenómeno por el cual los líquidos ascienden o descienden en tubos de pequeño diámetro (capilares).</p>
+                                        
+                                        <div class="content-section">
+                                            <h3><i class="fas fa-info-circle"></i> Mecanismo</h3>
+                                            <p>La altura que asciende un líquido en un capilar depende de:</p>
+                                            <ul>
+                                                <li>Tensión superficial del líquido (γ)</li>
+                                                <li>Radio del capilar (r): inversamente proporcional</li>
+                                                <li>Densidad del líquido (d)</li>
+                                                <li>Ángulo de contacto (θ): depende de adhesión/cohesión</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div class="example-box">
+                                            <p><strong>Aplicaciones:</strong></p>
+                                            <ul>
+                                                <li>Absorción de agua por las raíces de las plantas</li>
+                                                <li>Funcionamiento de mechas en velas</li>
+                                                <li>Papel absorbente</li>
+                                                <li>Determinación de tensión superficial en laboratorio</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div class="calculation-example">
+                                            <h4><i class="fas fa-calculator"></i> Ejemplo de Cálculo</h4>
+                                            <p>Si el agua asciende 10 cm en un capilar de vidrio a 20°C, con densidad 1 g/cm³ y γ = 72.8 dina/cm:</p>
+                                            <div class="formula">72.8 = (1/2) × r × 10 × 1 × 980</div>
+                                            <p>Despejando: r = 0.015 cm = 0.15 mm</p>
+                                            <p>El radio del capilar es de 0.15 mm.</p>
+                                        </div>
+                                    `
+                                }
+                            ]
+                        },
+                        {
+                            id: "viscosity",
+                            name: "Viscosidad (η)",
+                            icon: "fas fa-oil-can",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-oil-can"></i> Viscosidad (η)</h2>
+                                <p>Resistencia de un líquido a fluir. "Fricción interna" entre capas de líquido.</p>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Características</h3>
+                                    <ul>
+                                        <li>Líquidos con fuerzas intermoleculares fuertes → Mayor viscosidad</li>
+                                        <li>La viscosidad disminuye con la temperatura</li>
+                                        <li>Unidad: poise (g·cm⁻¹·s⁻¹) o centipoise (cP)</li>
+                                        <li>Flujo laminar: capas de fluido que se deslizan unas sobre otras</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-ruler-combined"></i> Medición: Método de Poiseuille</h3>
+                                    <p>Usando un viscosímetro de Ostwald:</p>
+                                    <div class="formula">η = (π · r⁴ · d · t) / (8 · V · L)</div>
+                                    <p>Donde:</p>
+                                    <ul>
+                                        <li>r = radio del tubo capilar</li>
+                                        <li>d = densidad del líquido</li>
+                                        <li>t = tiempo de escurrimiento</li>
+                                        <li>V = volumen del líquido</li>
+                                        <li>L = longitud del tubo capilar</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="example-box">
+                                    <p><strong>Comparación de viscosidades (a 20°C):</strong></p>
+                                    <ul>
+                                        <li>Agua: 1.0 cP</li>
+                                        <li>Etanol: 1.2 cP</li>
+                                        <li>Aceite de oliva: 84 cP</li>
+                                        <li>Miel: ~10,000 cP</li>
+                                        <li>Manteca de cacahuete: ~250,000 cP</li>
+                                    </ul>
+                                </div>
+                            `
+                        },
+                        {
+                            id: "vapor-pressure",
+                            name: "Presión de Vapor",
+                            icon: "fas fa-temperature-high",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-temperature-high"></i> Presión de Vapor</h2>
+                                <p>Presión ejercida por el vapor de un líquido en equilibrio dinámico con su fase líquida.</p>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Conceptos Clave</h3>
+                                    <ul>
+                                        <li><strong>Equilibrio dinámico:</strong> Velocidad de evaporación = Velocidad de condensación</li>
+                                        <li>Líquidos con fuerzas intermoleculares débiles → Alta presión de vapor → Volátiles</li>
+                                        <li>La presión de vapor aumenta con la temperatura</li>
+                                        <li>Propiedad intensiva (no depende de la cantidad)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-thermometer-half"></i> Punto de Ebullición</h3>
+                                    <p>Temperatura a la cual la presión de vapor iguala a la presión externa.</p>
+                                    <ul>
+                                        <li><strong>Punto de ebullición normal:</strong> Cuando P<sub>externa</sub> = 1 atm = 760 mmHg</li>
+                                        <li>A mayor altitud (menor presión) → menor punto de ebullición</li>
+                                        <li>Olla a presión (mayor presión) → mayor punto de ebullición</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-chart-line"></i> Ecuación de Clausius-Clapeyron</h3>
+                                    <p>Relaciona presión de vapor con temperatura:</p>
+                                    <div class="formula">ln(P₂/P₁) = (ΔH<sub>vap</sub>/R) × (1/T₁ - 1/T₂)</div>
+                                    <p>Donde:</p>
+                                    <ul>
+                                        <li>P₁, P₂ = presiones de vapor a temperaturas T₁ y T₂</li>
+                                        <li>ΔH<sub>vap</sub> = calor de vaporización</li>
+                                        <li>R = constante de los gases (8.314 J/mol·K)</li>
+                                    </ul>
+                                    
+                                    <div class="calculation-example">
+                                        <p><strong>Ejemplo:</strong> Para el etanol (C₂H₅OH), ΔH<sub>vap</sub> = 39.3 kJ/mol, punto de ebullición normal = 78.3°C. Calcular P<sub>vapor</sub> a 50°C:</p>
+                                        <p>ln(P₂/760) = (39300/8.314) × (1/351.3 - 1/323)</p>
+                                        <p>P₂ = 233 torr</p>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: "solid-state",
+                    name: "Estado Sólido",
+                    icon: "fas fa-cube",
+                    color: "node-level-1",
+                    content: `
+                        <h2 class="content-title"><i class="fas fa-cube"></i> Estado Sólido</h2>
+                        <p>Estado de la materia con forma y volumen definidos. Partículas en posiciones fijas con solo movimiento vibratorio.</p>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-info-circle"></i> Características Generales</h3>
+                            <ul>
+                                <li>Forma y volumen definidos</li>
+                                <li>Partículas muy juntas en disposiciones regulares (cristalinos) o irregulares (amorfos)</li>
+                                <li>Solo movimiento de vibración alrededor de posiciones fijas</li>
+                                <li>Generalmente más densos que los líquidos (excepto agua)</li>
+                                <li>Incompresibles</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-gem"></i> Clasificación de Sólidos</h3>
+                            <div class="comparison-table">
+                                <div class="comparison-card">
+                                    <h4><i class="fas fa-crystal-ball"></i> Sólidos Cristalinos</h4>
+                                    <p>Estructura ordenada, arreglo regular de partículas.</p>
+                                    <p><strong>Ejemplo:</strong> NaCl, diamante, cuarzo, metales</p>
+                                    <p><strong>Propiedades:</strong> Punto de fusión definido, anisotropía</p>
+                                </div>
+                                
+                                <div class="comparison-card">
+                                    <h4><i class="fas fa-glass-whiskey"></i> Sólidos Amorfos</h4>
+                                    <p>Estructura desordenada, sin arreglo regular.</p>
+                                    <p><strong>Ejemplo:</strong> Vidrio, plásticos, caucho</p>
+                                    <p><strong>Propiedades:</strong> Punto de fusión no definido, isotropía</p>
+                                </div>
+                            </div>
+                        </div>
+                    `,
+                    children: [
+                        {
+                            id: "crystalline-solids",
+                            name: "Sólidos Cristalinos",
+                            icon: "fas fa-gem",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-gem"></i> Sólidos Cristalinos</h2>
+                                <p>Sólidos con estructura ordenada y repetitiva. Partículas dispuestas en un patrón tridimensional regular.</p>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Estructura Cristalina</h3>
+                                    <ul>
+                                        <li><strong>Celda unitaria:</strong> Unidad estructural más pequeña que se repite en las 3 dimensiones</li>
+                                        <li><strong>Red cristalina:</strong> Arreglo tridimensional de puntos que representan partículas</li>
+                                        <li><strong>Puntos reticulares:</strong> Posiciones en la red ocupadas por átomos, iones o moléculas</li>
+                                        <li><strong>Sistemas cristalinos:</strong> 7 sistemas (cúbico, tetragonal, ortorrómbico, etc.)</li>
+                                        <li><strong>Redes de Bravais:</strong> 14 tipos de arreglos posibles</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-cube"></i> Tipos de Sólidos Cristalinos</h3>
+                                    
+                                    <table class="property-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Tipo</th>
+                                                <th>Unidades en red</th>
+                                                <th>Fuerzas de unión</th>
+                                                <th>Propiedades</th>
+                                                <th>Ejemplos</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Iónicos</strong></td>
+                                                <td>Iones (+ y -)</td>
+                                                <td>Atracción electrostática</td>
+                                                <td>Duros, quebradizos, altos puntos de fusión</td>
+                                                <td>NaCl, CaCO₃, MgO</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Covalentes</strong></td>
+                                                <td>Átomos</td>
+                                                <td>Enlaces covalentes</td>
+                                                <td>Muy duros, puntos de fusión muy altos</td>
+                                                <td>Diamante, SiO₂, cuarzo</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Metálicos</strong></td>
+                                                <td>Cationes + e⁻ deslocalizados</td>
+                                                <td>Enlace metálico</td>
+                                                <td>Dúctiles, maleables, buenos conductores</td>
+                                                <td>Cu, Fe, Na, Al</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Moleculares</strong></td>
+                                                <td>Moléculas</td>
+                                                <td>Fuerzas intermoleculares</td>
+                                                <td>Blandos, bajos puntos de fusión</td>
+                                                <td>Hielo, CO₂(s), sacarosa</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            `,
+                            children: [
+                                {
+                                    id: "unit-cell",
+                                    name: "Celda Unitaria",
+                                    icon: "fas fa-cube",
+                                    color: "node-level-3",
+                                    content: `
+                                        <h2 class="content-title"><i class="fas fa-cube"></i> Celda Unitaria</h2>
+                                        <p>La unidad estructural más pequeña que, al repetirse en las tres dimensiones, genera toda la red cristalina.</p>
+                                        
+                                        <div class="content-section">
+                                            <h3><i class="fas fa-info-circle"></i> Conceptos</h3>
+                                            <ul>
+                                                <li><strong>Constante reticular:</strong> Longitud de los lados de la celda unitaria</li>
+                                                <li>Determinada por difracción de rayos X</li>
+                                                <li>Contiene un número específico de partículas (átomos, iones, moléculas)</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div class="content-section">
+                                            <h3><i class="fas fa-calculator"></i> Cálculo de Partículas por Celda</h3>
+                                            <p>Para calcular el número de partículas en una celda unitaria:</p>
+                                            <ul>
+                                                <li><strong>Vértice:</strong> 1/8 de partícula (compartida por 8 celdas)</li>
+                                                <li><strong>Arista:</strong> 1/4 de partícula (compartida por 4 celdas)</li>
+                                                <li><strong>Cara:</strong> 1/2 de partícula (compartida por 2 celdas)</li>
+                                                <li><strong>Interior:</strong> 1 partícula completa (solo pertenece a esa celda)</li>
+                                            </ul>
+                                            
+                                            <div class="example-box">
+                                                <p><strong>Ejemplo - NaCl:</strong> Estructura cúbica centrada en las caras (fcc)</p>
+                                                <ul>
+                                                    <li>Na⁺ en vértices y caras: (8 × 1/8) + (6 × 1/2) = 1 + 3 = 4 iones Na⁺</li>
+                                                    <li>Cl⁻ en aristas y centro: (12 × 1/4) + 1 = 3 + 1 = 4 iones Cl⁻</li>
+                                                    <li>Relación 4:4 = 1:1 (coincide con fórmula NaCl)</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    `
+                                },
+                                {
+                                    id: "melting-point-solid",
+                                    name: "Punto de Fusión en Sólidos",
+                                    icon: "fas fa-fire",
+                                    color: "node-level-3",
+                                    content: `
+                                        <h2 class="content-title"><i class="fas fa-fire"></i> Punto de Fusión en Sólidos</h2>
+                                        <p>Temperatura a la cual un sólido se convierte en líquido a una presión dada.</p>
+                                        
+                                        <div class="content-section">
+                                            <h3><i class="fas fa-info-circle"></i> Factores que Influyen</h3>
+                                            <ul>
+                                                <li><strong>Tipo de sólido:</strong> Covalentes > iónicos > metálicos > moleculares</li>
+                                                <li><strong>Fuerzas de unión:</strong> A mayor fuerza, mayor punto de fusión</li>
+                                                <li><strong>Tamaño de partículas:</strong> Para sólidos iónicos, a menor tamaño, mayor punto de fusión</li>
+                                                <li><strong>Carga de iones:</strong> Para sólidos iónicos, a mayor carga, mayor punto de fusión</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div class="example-box">
+                                            <p><strong>Comparación de puntos de fusión:</strong></p>
+                                            <ul>
+                                                <li>Diamante (C): >3550°C (sólido covalente, enlaces fuertes)</li>
+                                                <li>Cloruro de sodio (NaCl): 801°C (sólido iónico)</li>
+                                                <li>Hierro (Fe): 1538°C (sólido metálico)</li>
+                                                <li>Hielo (H₂O): 0°C (sólido molecular, puentes de H)</li>
+                                                <li>Dióxido de carbono sólido (CO₂): -78.5°C (sólido molecular, fuerzas London)</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div class="content-section">
+                                            <h3><i class="fas fa-balance-scale"></i> Energía de Red en Sólidos Iónicos</h3>
+                                            <p>Energía requerida para separar un mol de sólido iónico en iones gaseosos.</p>
+                                            <div class="formula">E ∝ (q₁ × q₂) / d</div>
+                                            <p>Donde q₁ y q₂ son las cargas de los iones y d es la distancia entre ellos.</p>
+                                            
+                                            <p><strong>Ejemplo:</strong> MgO (Mg²⁺ y O²⁻) tiene mayor energía de red que NaCl (Na⁺ y Cl⁻) porque las cargas son mayores.</p>
+                                        </div>
+                                    `
+                                }
+                            ]
+                        },
+                        {
+                            id: "solid-types",
+                            name: "Tipos de Sólidos",
+                            icon: "fas fa-shapes",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-shapes"></i> Tipos de Sólidos</h2>
+                                <p>Clasificación basada en la naturaleza de las partículas y las fuerzas de unión.</p>
+                                
+                                <div class="comparison-table">
+                                    <div class="comparison-card">
+                                        <h4><i class="fas fa-bolt"></i> Sólidos Iónicos</h4>
+                                        <p><strong>Unidades:</strong> Iones positivos y negativos</p>
+                                        <p><strong>Fuerzas:</strong> Atracción electrostática</p>
+                                        <p><strong>Propiedades:</strong> Duros, quebradizos, puntos de fusión altos</p>
+                                        <p><strong>Conductividad:</strong> Solo fundidos o en solución</p>
+                                        <p><strong>Ejemplos:</strong> NaCl, CaCO₃, MgO</p>
+                                    </div>
+                                    
+                                    <div class="comparison-card">
+                                        <h4><i class="fas fa-link"></i> Sólidos Covalentes</h4>
+                                        <p><strong>Unidades:</strong> Átomos</p>
+                                        <p><strong>Fuerzas:</strong> Enlaces covalentes</p>
+                                        <p><strong>Propiedades:</strong> Muy duros, puntos de fusión muy altos</p>
+                                        <p><strong>Conductividad:</strong> Generalmente bajas</p>
+                                        <p><strong>Ejemplos:</strong> Diamante, cuarzo (SiO₂), carburo de silicio (SiC)</p>
+                                    </div>
+                                    
+                                    <div class="comparison-card">
+                                        <h4><i class="fas fa-atom"></i> Sólidos Moleculares</h4>
+                                        <p><strong>Unidades:</strong> Moléculas</p>
+                                        <p><strong>Fuerzas:</strong> Fuerzas intermoleculares</p>
+                                        <p><strong>Propiedades:</strong> Blandos, puntos de fusión bajos a moderados</p>
+                                        <p><strong>Conductividad:</strong> Malos conductores</p>
+                                        <p><strong>Ejemplos:</strong> Hielo, sacarosa, CO₂ sólido, yodo (I₂)</p>
+                                    </div>
+                                    
+                                    <div class="comparison-card">
+                                        <h4><i class="fas fa-microchip"></i> Sólidos Metálicos</h4>
+                                        <p><strong>Unidades:</strong> Cationes + electrones deslocalizados</p>
+                                        <p><strong>Fuerzas:</strong> Enlace metálico</p>
+                                        <p><strong>Propiedades:</strong> Dúctiles, maleables, brillantes</p>
+                                        <p><strong>Conductividad:</strong> Excelentes conductores</p>
+                                        <p><strong>Ejemplos:</strong> Todos los metales: Cu, Fe, Al, Au, Ag</p>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: "boiling-melting",
+                    name: "Puntos de Ebullición y Fusión",
+                    icon: "fas fa-thermometer-full",
+                    color: "node-level-1",
+                    content: `
+                        <h2 class="content-title"><i class="fas fa-thermometer-full"></i> Puntos de Ebullición y Fusión</h2>
+                        <p>Propiedades físicas que dependen críticamente de las fuerzas intermoleculares.</p>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-info-circle"></i> Definiciones</h3>
+                            <ul>
+                                <li><strong>Punto de ebullición:</strong> Temperatura a la cual la presión de vapor del líquido iguala a la presión externa</li>
+                                <li><strong>Punto de fusión:</strong> Temperatura a la cual el sólido y líquido coexisten en equilibrio</li>
+                                <li>Ambos son <span class="highlight">propiedades intensivas</span></li>
+                                <li>Dependen de la intensidad de las fuerzas intermoleculares</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h3><i class="fas fa-chart-bar"></i> Relación con Fuerzas Intermoleculares</h3>
+                            <p><strong>Orden general de puntos de ebullición/fusión:</strong></p>
+                            <ol>
+                                <li>Sólidos covalentes (enlaces covalentes) → más altos</li>
+                                <li>Sólidos iónicos (atracción electrostática) → muy altos</li>
+                                <li>Sólidos metálicos (enlace metálico) → altos a muy altos</li>
+                                <li>Líquidos/sólidos con puente de H → moderadamente altos</li>
+                                <li>Líquidos/sólidos con dipolo-dipolo → intermedios</li>
+                                <li>Líquidos/sólidos con solo fuerzas London → bajos</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="example-box">
+                            <p><strong>Ejemplo comparativo - Serie de alcanos:</strong></p>
+                            <ul>
+                                <li>Metano (CH₄): -161.5°C (ebullición)</li>
+                                <li>Etano (C₂H₆): -88.6°C</li>
+                                <li>Propano (C₃H₈): -42.1°C</li>
+                                <li>Butano (C₄H₁₀): -0.5°C</li>
+                                <li>Octano (C₈H₁₈): 125.7°C</li>
+                            </ul>
+                            <p>El aumento se debe al incremento de las fuerzas de London con el tamaño molecular.</p>
+                        </div>
+                        
+                        <div class="example-box">
+                            <p><strong>Ejemplo - Efecto del puente de hidrógeno:</strong></p>
+                            <ul>
+                                <li>Agua (H₂O): 100°C (puentes de H fuertes)</li>
+                                <li>Ácido sulfhídrico (H₂S): -60°C (solo dipolo-dipolo)</li>
+                                <li>Metanol (CH₃OH): 64.7°C (puentes de H)</li>
+                                <li>Metanotiol (CH₃SH): 5.9°C (dipolo-dipolo débil)</li>
+                            </ul>
+                            <p>Los compuestos con puente de hidrógeno tienen puntos de ebullición anormalmente altos.</p>
+                        </div>
+                    `,
+                    children: [
+                        {
+                            id: "factors-affecting",
+                            name: "Factores que Afectan P.E. y P.F.",
+                            icon: "fas fa-sliders-h",
+                            color: "node-level-2",
+                            content: `
+                                <h2 class="content-title"><i class="fas fa-sliders-h"></i> Factores que Afectan Puntos de Ebullición y Fusión</h2>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-info-circle"></i> Factores Principales</h3>
+                                    <ol>
+                                        <li><strong>Tipo de fuerzas intermoleculares:</strong> Puente H > dipolo-dipolo > London</li>
+                                        <li><strong>Peso molecular:</strong> A mayor peso, mayores fuerzas London (para moléculas similares)</li>
+                                        <li><strong>Forma molecular:</strong> Moléculas lineales tienen mayor área de contacto que esféricas → mayores fuerzas</li>
+                                        <li><strong>Polaridad:</strong> Moléculas polares tienen mayores interacciones dipolo-dipolo</li>
+                                        <li><strong>Ramificaciones:</strong> Moléculas ramificadas tienen menor área de contacto → menores fuerzas</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="example-box">
+                                    <p><strong>Ejemplo - Isómeros del pentano (C₅H₁₂):</strong></p>
+                                    <ul>
+                                        <li>n-pentano (lineal): 36.1°C</li>
+                                        <li>isopentano (ligeramente ramificado): 27.8°C</li>
+                                        <li>neopentano (muy ramificado): 9.5°C</li>
+                                    </ul>
+                                    <p>La ramificación reduce el área de contacto entre moléculas, disminuyendo las fuerzas de London.</p>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h3><i class="fas fa-mountain"></i> Efecto de la Presión Externa</h3>
+                                    <ul>
+                                        <li><strong>Punto de ebullición:</strong> Aumenta con la presión externa
+                                            <ul>
+                                                <li>Olla a presión: P > 1 atm → T<sub>eb</sub> > 100°C para el agua</li>
+                                                <li>Gran altitud: P < 1 atm → T<sub>eb</sub> < 100°C para el agua</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Punto de fusión:</strong> Para la mayoría, aumenta con la presión
+                                            <ul>
+                                                <li>Excepción: Agua (el hielo es menos denso) → P aumenta → T<sub>f</sub> disminuye</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            `
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Datos para el quiz
+        const quizData = [
+            {
+                question: "¿Cuál de las siguientes sustancias presenta puentes de hidrógeno?",
+                options: [
+                    { text: "Metano (CH₄)", correct: false, explanation: "El metano es apolar y no tiene H unido a F, O o N." },
+                    { text: "Cloruro de hidrógeno (HCl)", correct: false, explanation: "HCl es polar pero no tiene H unido a F, O o N (Cl no cumple la regla FON)." },
+                    { text: "Amoníaco (NH₃)", correct: true, explanation: "¡Correcto! El amoníaco tiene H unido a N, por lo que forma puentes de hidrógeno." },
+                    { text: "Tetracloruro de carbono (CCl₄)", correct: false, explanation: "CCl₄ es apolar y no tiene átomos de hidrógeno." }
+                ]
+            },
+            {
+                question: "¿Cuál tendrá mayor punto de ebullición?",
+                options: [
+                    { text: "n-pentano (C₅H₁₂)", correct: false, explanation: "El n-pentano tiene solo fuerzas de London." },
+                    { text: "Butanol (C₄H₉OH)", correct: true, explanation: "¡Correcto! El butanol forma puentes de hidrógeno, lo que aumenta su punto de ebullición." },
+                    { text: "Éter dietílico (C₄H₁₀O)", correct: false, explanation: "El éter tiene fuerzas dipolo-dipolo pero no forma puentes de H (O no está unido a H directamente)." },
+                    { text: "Cloroformo (CHCl₃)", correct: false, explanation: "El cloroformo tiene fuerzas dipolo-dipolo pero no puentes de H." }
+                ]
+            },
+            {
+                question: "¿Qué tipo de sólido es el diamante?",
+                options: [
+                    { text: "Sólido iónico", correct: false, explanation: "Los sólidos iónicos están formados por iones, no por átomos unidos covalentemente." },
+                    { text: "Sólido covalente", correct: true, explanation: "¡Correcto! El diamante es una red de átomos de carbono unidos por enlaces covalentes." },
+                    { text: "Sólido molecular", correct: false, explanation: "Los sólidos moleculares están formados por moléculas discretas unidas por fuerzas intermoleculares." },
+                    { text: "Sólido metálico", correct: false, explanation: "Los sólidos metálicos tienen electrones deslocalizados, no es el caso del diamante." }
+                ]
+            }
+        ];
+
+        // Variables globales
+        let currentQuizIndex = 0;
+        let selectedOption = null;
+
+        // Función para crear el mapa mental
+        function createMindMap(node, container, level = 0) {
+            const nodeElement = document.createElement("div");
+            nodeElement.className = `node ${node.color} ${node.children ? 'node-with-children' : ''}`;
+            nodeElement.dataset.id = node.id;
+            
+            const nodeContent = document.createElement("div");
+            nodeContent.className = "node-content";
+            nodeContent.innerHTML = `<i class="${node.icon}"></i> ${node.name}`;
+            
+            nodeElement.appendChild(nodeContent);
+            
+            // Agregar toggle para nodos con hijos
+            if (node.children && node.children.length > 0) {
+                const toggle = document.createElement("div");
+                toggle.className = "node-toggle";
+                toggle.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                nodeElement.insertBefore(toggle, nodeContent);
+                
+                // Crear contenedor para hijos
+                const childrenContainer = document.createElement("div");
+                childrenContainer.className = "node-children";
+                childrenContainer.dataset.parentId = node.id;
+                
+                // Agregar hijos
+                node.children.forEach(child => {
+                    createMindMap(child, childrenContainer, level + 1);
+                });
+                
+                // Agregar al DOM
+                container.appendChild(nodeElement);
+                container.appendChild(childrenContainer);
+                
+                // Evento para expandir/contraer
+                toggle.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    const icon = this.querySelector("i");
+                    const children = this.parentNode.nextElementSibling;
+                    
+                    if (children.classList.contains("expanded")) {
+                        children.classList.remove("expanded");
+                        icon.className = "fas fa-chevron-right";
+                    } else {
+                        children.classList.add("expanded");
+                        icon.className = "fas fa-chevron-down";
+                    }
+                });
+            } else {
+                container.appendChild(nodeElement);
+            }
+            
+            // Evento para mostrar contenido
+            nodeElement.addEventListener("click", function(e) {
+                if (e.target.classList.contains("node-toggle")) return;
+                
+                // Remover clase activa de todos los nodos
+                document.querySelectorAll(".node").forEach(n => n.classList.remove("active"));
+                
+                // Agregar clase activa al nodo clickeado
+                this.classList.add("active");
+                
+                // Mostrar contenido
+                displayContent(node);
+            });
+        }
+
+        // Función para mostrar contenido
+        function displayContent(node) {
+            const contentDisplay = document.getElementById("content-display");
+            
+            if (node.content) {
+                contentDisplay.innerHTML = node.content;
+            } else {
+                contentDisplay.innerHTML = `
+                    <h2 class="content-title"><i class="${node.icon}"></i> ${node.name}</h2>
+                    <p>Selecciona un subtema para ver información detallada.</p>
+                    ${node.children ? `<p>Este tema tiene ${node.children.length} subtemas. Explora cada uno para aprender más.</p>` : ''}
+                `;
+            }
+        }
+
+        // Función para expandir todos los nodos
+        function expandAllNodes() {
+            document.querySelectorAll(".node-children").forEach(child => {
+                child.classList.add("expanded");
+            });
+            document.querySelectorAll(".node-toggle i").forEach(icon => {
+                icon.className = "fas fa-chevron-down";
+            });
+        }
+
+        // Función para contraer todos los nodos
+        function collapseAllNodes() {
+            document.querySelectorAll(".node-children").forEach(child => {
+                child.classList.remove("expanded");
+            });
+            document.querySelectorAll(".node-toggle i").forEach(icon => {
+                icon.className = "fas fa-chevron-right";
+            });
+        }
+
+        // Función para cargar el quiz
+        function loadQuiz() {
+            const quiz = quizData[currentQuizIndex];
+            document.getElementById("quiz-question").textContent = quiz.question;
+            
+            const optionsContainer = document.getElementById("quiz-options");
+            optionsContainer.innerHTML = "";
+            
+            quiz.options.forEach((option, index) => {
+                const optionElement = document.createElement("div");
+                optionElement.className = "quiz-option";
+                optionElement.textContent = option.text;
+                optionElement.dataset.index = index;
+                
+                optionElement.addEventListener("click", function() {
+                    // Remover selección previa
+                    document.querySelectorAll(".quiz-option").forEach(opt => {
+                        opt.classList.remove("selected");
+                    });
+                    
+                    // Seleccionar esta opción
+                    this.classList.add("selected");
+                    selectedOption = index;
+                });
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Resetear feedback
+            const feedback = document.getElementById("quiz-feedback");
+            feedback.style.display = "none";
+            feedback.className = "quiz-feedback";
+            feedback.textContent = "";
+        }
+
+        // Función para verificar respuesta del quiz
+        function checkAnswer() {
+            if (selectedOption === null) {
+                alert("Por favor, selecciona una opción.");
+                return;
+            }
+            
+            const quiz = quizData[currentQuizIndex];
+            const option = quiz.options[selectedOption];
+            const feedback = document.getElementById("quiz-feedback");
+            
+            if (option.correct) {
+                feedback.className = "quiz-feedback feedback-correct";
+                feedback.innerHTML = `<strong>¡Correcto!</strong> ${option.explanation}`;
+            } else {
+                feedback.className = "quiz-feedback feedback-incorrect";
+                feedback.innerHTML = `<strong>Incorrecto.</strong> ${option.explanation}`;
+            }
+            
+            feedback.style.display = "block";
+            
+            // Preparar siguiente pregunta después de 3 segundos
+            setTimeout(() => {
+                currentQuizIndex = (currentQuizIndex + 1) % quizData.length;
+                selectedOption = null;
+                loadQuiz();
+            }, 3000);
+        }
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener("DOMContentLoaded", function() {
+            // Crear mapa mental
+            const mindMapContainer = document.getElementById("mind-map");
+            createMindMap(mindMapData, mindMapContainer);
+            
+            // Mostrar contenido inicial
+            displayContent(mindMapData);
+            
+            // Expandir primer nivel inicialmente
+            setTimeout(() => {
+                document.querySelectorAll(".node-level-0 + .node-children").forEach(child => {
+                    child.classList.add("expanded");
+                    const toggle = child.previousElementSibling.querySelector(".node-toggle i");
+                    if (toggle) toggle.className = "fas fa-chevron-down";
+                });
+            }, 100);
+            
+            // Botones de control
+            document.getElementById("expand-all").addEventListener("click", expandAllNodes);
+            document.getElementById("collapse-all").addEventListener("click", collapseAllNodes);
+            
+            // Configurar quiz
+            loadQuiz();
+            document.getElementById("check-answer").addEventListener("click", checkAnswer);
+            
+            // Seleccionar automáticamente el primer nodo
+            setTimeout(() => {
+                const firstNode = document.querySelector(".node-level-0");
+                if (firstNode) {
+                    firstNode.click();
+                }
+            }, 200);
+        });
+    </script>
+</body>
+</html>
